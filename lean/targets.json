@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151104-6E70-KrizekA249759MersenneDivisorSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a prime $p$, let $q=\\sigma(p-1)$. Krizek’s item 3 adds the claim that $q$ is a Mersenne prime whenever $p$ belongs to A249759. Conversely, if $q$ is a Mersenne prime, then $p$ belongs to A249759. Thus for every prime $p$ the target is\n\n$$\nq\\text{ is prime}\\quad\\Longleftrightarrow\\quad\n\\exists r\\in\\mathbb{N},\\quad r\\text{ is prime},\\quad q=2^r-1,\\quad 2^r-1\\text{ is prime}.\n$$\n\nTogether with item 2, this says that the members are exactly the Fermat primes $p$ for which $\\sigma(p-1)$ is a Mersenne prime.",
+          "title": "Krizek’s Mersenne prime divisor-sum conjecture for OEIS A249759",
+          "value": "The conjecture identifies which kind of prime arises as the divisor sum of the predecessor of an A249759 member."
+        },
+        "zh": {
+          "statement": "给定素数 $p$，令 $q=\\sigma(p-1)$。Krizek 的第 3 项新增的断言是，若 $p$ 属于 A249759，则 $q$ 是梅森素数。反过来，若 $q$ 是梅森素数，则 $p$ 属于 A249759。因此，本题的目标是对每个素数 $p$ 证明\n\n$$\nq\\text{ 是素数}\\quad\\Longleftrightarrow\\quad\n\\exists r\\in\\mathbb{N},\\quad r\\text{ 是素数},\\quad q=2^r-1,\\quad 2^r-1\\text{ 是素数}.\n$$\n\n结合第 2 项可得原文的完整刻画。A249759 的成员恰为使 $\\sigma(p-1)$ 成为梅森素数的费马素数 $p$。",
+          "title": "Krizek 关于 OEIS A249759 成员对应的梅森素数因数和猜想",
+          "value": "这一猜想进一步确定了 A249759 成员减一所得整数的因数和属于哪一类素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "OEIS A249759, COMMENTS, second comment, item 3 in the numbered conjectures. The entry heading gives the membership conditions. Item 2 supplies the Fermat prime condition on members.",
+        "path": "README.md",
+        "prior_credit": "Jaroslav Krizek posed the characterization in the OEIS entry. The TrureTuring contributors proved the Fermat form and the Mersenne form under the defining prime conditions. The reverse implication follows from the definition of membership.",
+        "revision": "918f76431b97a07d40b57a4b4d1271fab74688fa",
+        "sha256": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b"
+      },
+      "state": "preparing",
+      "target_digest": "9286349c68200a26a53a43476379ba967850ab11be53d0b21b269fec08000cb4"
+    }
+  }
 }
