@@ -24,6 +24,30 @@
           "value": "这一猜想进一步确定了 A249759 成员减一所得整数的因数和属于哪一类素数。"
         }
       },
+      "review": {
+        "boundary_cases": "At p = 2 the predecessor is 1 and its divisor sum is 1. Both sides are false. Inputs zero and one fail the prime hypothesis.",
+        "correspondence": {
+          "conclusion": "For prime p, the divisor sum is prime exactly when it equals 2 ^ r − 1 for some natural prime r and that value is itself prime.",
+          "correspondence": "Target.lean uses σ 1 (p − 1) for q and Lean Iff for both directions. Its existential conjuncts retain exponent primality, equality and value primality.",
+          "definitions": "A249759 membership combines primality of the natural input and its positive divisor sum. A Mersenne prime has the exact power-minus-one form and is prime.",
+          "hypotheses": "Quantify over every natural p under its prime hypothesis. Then p − 1 is positive. The forward direction assumes its divisor sum is prime.",
+          "reviewer": "site-review-v_MQexx5dRW-E7uxmoJ6dR8xkLjH_5Ckf9laOMGsSYU",
+          "scope": "Item 2 supplies Fermat form for the full original classification. Items 1 and 4 separately address finiteness and an indexed formula.",
+          "source_statement": "A249759 COMMENTS item 3 describes the members as precisely Fermat primes with Mersenne-prime divisor sum. The frozen target isolates the additional condition relative to item 2."
+        },
+        "dependencies": "The target uses Mathlib Nat.Prime and ArithmeticFunction.sigma. Forward cites the second conjunct of the fixed KrizekSigmaPrimeFermatMersenne.result.",
+        "domains": "Input and exponent are natural numbers. Primality ensures p ≥ 2 and r ≥ 2 wherever the respective hypotheses hold.",
+        "evidence": {
+          "audit_sha256": "61c5c8821834b756ee30cd32eb63bbdb411befbb6eda00d8fe1f25959718f998",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8fd62131d9dd781d6314a0187a34642c32a94fa31239f64dacaf4a792fa149a"
+        },
+        "nonvacuity": "The OEIS example p = 17 gives σ(16) = 31. The exponent r = 5 and the Mersenne value 31 are both prime.",
+        "preparer": "site-publication-918f76431b97a07d40b57a4b4d1271fab74688fa",
+        "reviewer": "site-review-v_MQexx5dRW-E7uxmoJ6dR8xkLjH_5Ckf9laOMGsSYU",
+        "source_sha256": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b",
+        "target_digest": "9286349c68200a26a53a43476379ba967850ab11be53d0b21b269fec08000cb4"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "918f76431b97a07d40b57a4b4d1271fab74688fa",
         "sha256": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9286349c68200a26a53a43476379ba967850ab11be53d0b21b269fec08000cb4"
     }
   }
