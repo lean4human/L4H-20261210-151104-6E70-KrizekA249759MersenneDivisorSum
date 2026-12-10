@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The variable $p$ ranges over natural primes.",
+      "id": "prime-input",
+      "lean_fragment": "∀ p : ℕ, p.Prime →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive $n$, $\\sigma(n)$ is the sum of its positive divisors.",
+      "id": "divisor-sum",
+      "lean_fragment": "σ 1 (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A member of A249759 is a prime $p$ for which $\\sigma(p-1)$ is prime.",
+      "id": "a249759-membership",
+      "lean_fragment": "(σ 1 (p - 1)).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Mersenne prime is a prime of the form $2^r-1$, whose exponent $r$ is necessarily prime.",
+      "id": "mersenne-prime",
+      "lean_fragment": "∃ r : ℕ, r.Prime ∧ σ 1 (p - 1) = 2 ^ r - 1 ∧ (2 ^ r - 1).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq\\text{ is prime}\\quad\\Longleftrightarrow\\quad\n\\exists r\\in\\mathbb{N},\\quad r\\text{ is prime},\\quad q=2^r-1,\\quad 2^r-1\\text{ is prime}.\n$$",
+      "id": "mersenne-equivalence",
+      "lean_fragment": "((σ 1 (p - 1)).Prime ↔\n      ∃ r : ℕ, r.Prime ∧ σ 1 (p - 1) = 2 ^ r - 1 ∧ (2 ^ r - 1).Prime)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-918f76431b97a07d40b57a4b4d1271fab74688fa",
+  "reading": {
+    "en": {
+      "contribution": "For every prime input, the frozen target equates divisor-sum primality with its being a Mersenne prime with a prime exponent.",
+      "credit": "Jaroslav Krizek posed the characterization in OEIS A249759. Trureturing contributors supplied the fixed forward theorem. The converse follows by transporting primality along the equality.",
+      "motivation": "OEIS A249759 asks which type of prime can arise as the divisor sum of the predecessor of a prime belonging to the sequence.",
+      "statement": "For a prime $p$, let $q=\\sigma(p-1)$. Krizek’s item 3 adds the claim that $q$ is a Mersenne prime whenever $p$ belongs to A249759. Conversely, if $q$ is a Mersenne prime, then $p$ belongs to A249759. Thus for every prime $p$ the target is\n\n$$\nq\\text{ is prime}\\quad\\Longleftrightarrow\\quad\n\\exists r\\in\\mathbb{N},\\quad r\\text{ is prime},\\quad q=2^r-1,\\quad 2^r-1\\text{ is prime}.\n$$\n\nTogether with item 2, this says that the members are exactly the Fermat primes $p$ for which $\\sigma(p-1)$ is a Mersenne prime.",
+      "title": "Krizek’s Mersenne prime divisor-sum conjecture for OEIS A249759"
+    },
+    "zh": {
+      "contribution": "冻结目标量化所有自然素数，把因数和的素性与存在素数指数、梅森形式等式及梅森值的素性写成双向命题。",
+      "credit": "Jaroslav Krizek 提出原条目的刻画。Trureturing 贡献者的固定声明给出正向所需的素数指数和等式。逆向沿等式传递素性。",
+      "motivation": "OEIS A249759 以素数及其前驱的因数和为素数来定义成员。第 3 项进一步问这种因数和是否必为梅森素数。",
+      "statement": "给定素数 $p$，令 $q=\\sigma(p-1)$。Krizek 的第 3 项新增的断言是，若 $p$ 属于 A249759，则 $q$ 是梅森素数。反过来，若 $q$ 是梅森素数，则 $p$ 属于 A249759。因此，本题的目标是对每个素数 $p$ 证明\n\n$$\nq\\text{ 是素数}\\quad\\Longleftrightarrow\\quad\n\\exists r\\in\\mathbb{N},\\quad r\\text{ 是素数},\\quad q=2^r-1,\\quad 2^r-1\\text{ 是素数}.\n$$\n\n结合第 2 项可得原文的完整刻画。A249759 的成员恰为使 $\\sigma(p-1)$ 成为梅森素数的费马素数 $p$。",
+      "title": "Krizek 关于 OEIS A249759 成员对应的梅森素数因数和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151104-6E70-KrizekA249759MersenneDivisorSum",
+  "review_scope": {
+    "boundary_cases": "At p = 2 the predecessor is 1 and its divisor sum is 1. Both sides are false. Inputs zero and one fail the prime hypothesis.",
+    "correspondence": {
+      "conclusion": "For prime p, the divisor sum is prime exactly when it equals 2 ^ r − 1 for some natural prime r and that value is itself prime.",
+      "correspondence": "Target.lean uses σ 1 (p − 1) for q and Lean Iff for both directions. Its existential conjuncts retain exponent primality, equality and value primality.",
+      "definitions": "A249759 membership combines primality of the natural input and its positive divisor sum. A Mersenne prime has the exact power-minus-one form and is prime.",
+      "hypotheses": "Quantify over every natural p under its prime hypothesis. Then p − 1 is positive. The forward direction assumes its divisor sum is prime.",
+      "reviewer": "site-review-v_MQexx5dRW-E7uxmoJ6dR8xkLjH_5Ckf9laOMGsSYU",
+      "scope": "Item 2 supplies Fermat form for the full original classification. Items 1 and 4 separately address finiteness and an indexed formula.",
+      "source_statement": "A249759 COMMENTS item 3 describes the members as precisely Fermat primes with Mersenne-prime divisor sum. The frozen target isolates the additional condition relative to item 2."
+    },
+    "dependencies": "The target uses Mathlib Nat.Prime and ArithmeticFunction.sigma. Forward cites the second conjunct of the fixed KrizekSigmaPrimeFermatMersenne.result.",
+    "domains": "Input and exponent are natural numbers. Primality ensures p ≥ 2 and r ≥ 2 wherever the respective hypotheses hold.",
+    "nonvacuity": "The OEIS example p = 17 gives σ(16) = 31. The exponent r = 5 and the Mersenne value 31 are both prime.",
+    "preparer": "site-publication-918f76431b97a07d40b57a4b4d1271fab74688fa",
+    "reviewer": "site-review-v_MQexx5dRW-E7uxmoJ6dR8xkLjH_5Ckf9laOMGsSYU",
+    "source_sha256": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b",
+    "target_digest": "9286349c68200a26a53a43476379ba967850ab11be53d0b21b269fec08000cb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "OEIS A249759, COMMENTS, second comment, item 3 in the numbered conjectures. The entry heading gives the membership conditions. Item 2 supplies the Fermat prime condition on members.",
+    "path": "README.md",
+    "prior_credit": "Jaroslav Krizek posed the characterization in the OEIS entry. The TrureTuring contributors proved the Fermat form and the Mersenne form under the defining prime conditions. The reverse implication follows from the definition of membership.",
+    "revision": "918f76431b97a07d40b57a4b4d1271fab74688fa",
+    "sha256": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b"
+  },
+  "source_digest": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b",
+  "sources": {
+    "README.md": {
+      "sha256": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ArithmeticFunction.sigma in\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime →\n    ((σ 1 (p - 1)).Prime ↔\n      ∃ r : ℕ, r.Prime ∧ σ 1 (p - 1) = 2 ^ r - 1 ∧ (2 ^ r - 1).Prime)\n",
+    "state": "preparing",
+    "target_digest": "9286349c68200a26a53a43476379ba967850ab11be53d0b21b269fec08000cb4"
+  },
+  "target_id": "proposition"
+}
