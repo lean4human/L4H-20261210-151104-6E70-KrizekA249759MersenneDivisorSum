@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Primality excludes zero and one. At p = 2 the divisor sum is one and both sides are false.",
+      "clause": "prime-input",
+      "conclusion": "The full equivalence applies to every prime p, regardless of whether its divisor sum is prime.",
+      "definitions": "The natural domain and Nat.Prime express ordinary positive integer primality.",
+      "dependencies": "Mathlib supplies Nat.Prime. A prime p is at least two, so p − 1 is the ordinary predecessor.",
+      "hypotheses": "Input primality is the only outer assumption. Divisor-sum primality is the left side of the equivalence.",
+      "nonvacuity": "The source example p = 17 is a valid prime input for the quantified statement.",
+      "quantifiers": "Every natural number p is universally bound with a prime hypothesis before the equivalence.",
+      "scope_and_credit": "The OEIS heading supplies the prime input. Fermat form in Krizek’s item 2 has a separate target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sole positive divisor is 1. All arguments in the target are at least one.",
+      "clause": "divisor-sum",
+      "conclusion": "Both sides use the same divisor sum q. Its first-power weights match the OEIS convention.",
+      "definitions": "The parameter one in Mathlib σ 1 means every positive divisor contributes its first power.",
+      "dependencies": "The scoped notation ArithmeticFunction.sigma exposes the Mathlib function used in Target.lean.",
+      "hypotheses": "The prime input hypothesis guarantees p − 1 ≥ 1, so the definition applies at this argument.",
+      "nonvacuity": "The source gives σ(16) = 31 at p = 17, using the same function at the predecessor.",
+      "quantifiers": "The definition holds for positive n and applies at n = p − 1 for each prime p.",
+      "scope_and_credit": "OEIS COMMENTS links A000203 and names sigma_1. FORMULA and EXAMPLE use the predecessor argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime p = 2 fails membership because σ(1) = 1. Membership ranges over all natural primes.",
+      "clause": "a249759-membership",
+      "conclusion": "At a prime input, divisor-sum primality is exactly the remaining condition for membership.",
+      "definitions": "The OEIS heading defines membership by input primality together with divisor-sum primality.",
+      "dependencies": "The target expands membership using Nat.Prime and σ 1, the two predicates in the OEIS heading.",
+      "hypotheses": "The target places p.Prime outside the equivalence and divisor-sum primality on its left.",
+      "nonvacuity": "The source verifies p = 17 with prime divisor sum 31, so membership is realized.",
+      "quantifiers": "The left side tests membership for each universally quantified p under Nat.Prime p.",
+      "scope_and_credit": "The A249759 heading gives the definition. Item 1 asks separately about the size of its membership set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Primality of r excludes zero and one. Since 2 ^ r is at least one, natural subtraction gives the ordinary difference.",
+      "clause": "mersenne-prime",
+      "conclusion": "The three conjuncts retain a prime exponent, the exact equality, and primality of the Mersenne value.",
+      "definitions": "A Mersenne prime is the value two to the power r minus one, with primality of that value.",
+      "dependencies": "The fixed result supplies prime r and the equality. Primality of the Mersenne value is transported from q.",
+      "hypotheses": "The exponent and Mersenne value must both be prime. The equality identifies the value with the divisor sum.",
+      "nonvacuity": "The example q = 31 has prime exponent r = 5 and yields the required prime Mersenne value.",
+      "quantifiers": "The natural exponent r is existential and can depend on the universally quantified prime input p.",
+      "scope_and_credit": "OEIS cross-reference A000668 defines Mersenne primes. The fixed Trureturing statement provides the exponent for item 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 2, q is one. Equality to a prime Mersenne value is impossible, so both sides are false.",
+      "clause": "mersenne-equivalence",
+      "conclusion": "Forward, take the second conjunct of the fixed result and transport primality to 2 ^ r − 1. Reverse, transport it back to q.",
+      "definitions": "With q defined as σ(p − 1), the sides express membership at a prime input and the Mersenne-prime condition on q.",
+      "dependencies": "Forward uses the fixed Trureturing theorem with hp and hSum. Reverse uses equality and the right-hand primality conjunct.",
+      "hypotheses": "The forward direction assumes q is prime. The reverse assumes prime r, the equality, and Mersenne value primality.",
+      "nonvacuity": "For p = 17 the source’s q = 31 is prime and equals 2 ^ 5 − 1 with 5 prime, so both sides hold.",
+      "quantifiers": "For every prime p, the forward implication provides an existential natural exponent for that input.",
+      "scope_and_credit": "This is the additional Mersenne condition in Krizek’s item 3. Item 2 gives the Fermat part of the full classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8fd62131d9dd781d6314a0187a34642c32a94fa31239f64dacaf4a792fa149a",
+  "repository": "lean4human/L4H-20261210-151104-6E70-KrizekA249759MersenneDivisorSum",
+  "reviewer_operation": "site-review-v_MQexx5dRW-E7uxmoJ6dR8xkLjH_5Ckf9laOMGsSYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A249759 defines membership in the heading and states item 3 in COMMENTS. The frozen README isolates its additional Mersenne condition and states both directions for every prime input. Each substantive definition, quantifier, hypothesis and conclusion appears in Target.lean. Item 2 supplies Fermat form for the full classification. Finiteness and the indexed identity have separate coordinates. The fixed Trureturing declaration supplies the forward witness and equality. The Mersenne value’s primality supplies the reverse implication by equality.",
+  "source_digest": "4bc1c31100d402353cbddc195399bfe883038aecec2cbd0a966b9ee9f44f025b",
+  "target_id": "proposition"
+}
